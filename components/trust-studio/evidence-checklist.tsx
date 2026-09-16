@@ -1,0 +1,4 @@
+export type EvidenceRow={id:string;label:string;detail:string;status:"ready"|"review"|"blocked"};
+const styles={ready:"bg-emerald-100 text-emerald-900",review:"bg-amber-100 text-amber-900",blocked:"bg-red-100 text-red-900"};
+const labels={ready:"Ready",review:"Review",blocked:"Blocked"};
+export function EvidenceChecklist({evidence}:{evidence:EvidenceRow[]}){return <div className="mt-8"><h3 className="text-sm font-semibold uppercase tracking-wider text-stone-500">Evidence checklist</h3><ul className="mt-3 divide-y divide-stone-100">{evidence.map(item=><li key={item.id} className="flex items-start justify-between gap-4 py-4"><div><p className="font-medium text-stone-950">{item.label}</p><p className="mt-1 text-sm text-stone-600">{item.detail}</p></div><span className={`shrink-0 rounded-full px-2.5 py-1 text-xs font-semibold ${styles[item.status]}`}>{labels[item.status]}</span></li>)}</ul></div>}
