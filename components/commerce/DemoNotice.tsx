@@ -1,0 +1,1 @@
+export function DemoNotice({children}:{children?:React.ReactNode}){return <aside className="rounded-2xl border border-amber-300 bg-amber-50 p-4 text-sm text-amber-950" role="note"><strong>Demo only.</strong>{" "}{children??"No securities are bought, no payment is charged, and nothing here is investment advice."}</aside>}
