@@ -1,11 +1,11 @@
 "use client";
 import Link from "next/link";
 import {DemoNotice} from "./DemoNotice";
-import {demoIdeas,StockItem,useBoard,useCart} from "../state/commerce";
+import {demoIdeas,CommerceItem,useBoard,useCart} from "../state/commerce";
 export function BoardClient(){
  const [board,setBoard,meta]=useBoard(); const [cart,setCart]=useCart();
- const add=(edition:StockItem)=>setCart(lines=>{const found=lines.find(x=>x.id===edition.id);return found?lines.map(x=>x.id===edition.id?{...x,quantity:x.quantity+1}:x):[...lines,{...edition,quantity:1}]});
- const toggle=(edition:StockItem)=>setBoard(items=>items.some(x=>x.id===edition.id)?items.filter(x=>x.id!==edition.id):[...items,edition]);
+ const add=(edition:CommerceItem)=>setCart(lines=>{const found=lines.find(x=>x.id===edition.id);return found?lines.map(x=>x.id===edition.id?{...x,quantity:x.quantity+1}:x):[...lines,{...edition,quantity:1}]});
+ const toggle=(edition:CommerceItem)=>setBoard(items=>items.some(x=>x.id===edition.id)?items.filter(x=>x.id!==edition.id):[...items,edition]);
  return <main className="mx-auto max-w-6xl space-y-8 px-5 py-10">
   <header className="flex flex-wrap items-end justify-between gap-4"><div><p className="text-sm font-semibold uppercase tracking-widest text-emerald-700">Collector board</p><h1 className="text-4xl font-black">Editions worth collecting.</h1></div><Link href="/cart" className="rounded-full bg-slate-950 px-5 py-3 text-sm font-bold text-white">Cart ({cart.reduce((n,x)=>n+x.quantity,0)})</Link></header>
   <DemoNotice/>
